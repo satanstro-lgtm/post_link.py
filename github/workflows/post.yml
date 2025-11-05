@@ -1,0 +1,24 @@
+name: Auto Post YouTube Link
+on:
+  schedule:
+    - cron: '0 * * * *'  # كل ساعة، غيّره لو عايز جدول تاني
+  workflow_dispatch: {}
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: python -m pip install requests
+      - name: Run poster
+        env:
+          YT_LINK: ${{ secrets.YT_LINK }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python post_link.py
